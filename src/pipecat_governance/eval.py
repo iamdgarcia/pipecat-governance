@@ -21,10 +21,12 @@ from .scenario import Scenario
 from .scoring import score_scenario
 
 
-def _client(server: str, **kw) -> httpx.Client:
+def _client(server: str, token: str = "", **kw) -> httpx.Client:
     # plain http carries no TLS: skip the ssl context so a broken
     # SSL_CERT_FILE env can never break the eval loop
-    return httpx.Client(timeout=30, verify=not server.startswith("http://"), **kw)
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    return httpx.Client(timeout=30, verify=not server.startswith("http://"),
+                        headers=headers, **kw)
 
 
 def load_adapter(spec: str):
@@ -33,8 +35,8 @@ def load_adapter(spec: str):
     return getattr(m, cls)() if cls else m.PipelineAdapter()
 
 
-def run_one(server: str, adapter, label: str) -> bool:
-    with _client(server) as c:
+def run_one(server: str, adapter, label: str, token: str = "") -> bool:
+    with _client(server, token) as c:
         r = c.get(f"{server}/api/runs/next")
         if r.status_code == 204:
             return False
@@ -63,12 +65,13 @@ def main() -> int:
     ap.add_argument("--server", required=True)
     ap.add_argument("--adapter", required=True, help="module:ClassName implementing PipelineAdapter")
     ap.add_argument("--label", default="")
+    ap.add_argument("--token", default="", help="console auth token (if enabled)")
     ap.add_argument("--once", action="store_true", help="claim at most one run and exit")
     ap.add_argument("--interval", type=float, default=10.0)
     args = ap.parse_args()
     adapter = load_adapter(args.adapter)
     while True:
-        if run_one(args.server, adapter, args.label):
+        if run_one(args.server, adapter, args.label, token=args.token):
             if args.once:
                 return 0
             continue

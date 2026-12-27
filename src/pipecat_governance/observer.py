@@ -34,11 +34,12 @@ except ImportError as e:  # pragma: no cover
 
 class GovernanceObserver(BaseObserver):
     def __init__(self, url: str, bot_id: str = "", label: str = "",
-                 max_queue: int = 500, **kwargs):
+                 token: str = "", max_queue: int = 500, **kwargs):
         super().__init__(observe_every_push=False, **kwargs)
         self._url = url.rstrip("/")
         self._bot_id = bot_id
         self._label = label
+        self._token = token
         self._session_id = f"s-{uuid.uuid4().hex[:10]}"
         self._user_buf: list[str] = []
         self._bot_buf: list[str] = []
@@ -117,8 +118,10 @@ class GovernanceObserver(BaseObserver):
             # broken SSL_CERT_FILE env can never break the voice call
             async with httpx.AsyncClient(timeout=5,
                                          verify=not self._url.startswith("http://")) as client:
-                r = await client.post(self._url, content=body,
-                                      headers={"Content-Type": "application/x-ndjson"})
+                headers = {"Content-Type": "application/x-ndjson"}
+                if self._token:
+                    headers["Authorization"] = f"Bearer {self._token}"
+                r = await client.post(self._url, content=body, headers=headers)
                 r.raise_for_status()
             self._dropped = 0
             return len(batch)

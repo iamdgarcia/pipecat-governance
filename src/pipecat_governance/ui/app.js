@@ -4,8 +4,17 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => (s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let state = { tab: "sessions", session: null };
 
-async function api(path, opts) {
+function token() { return localStorage.getItem("gov_token") || ""; }
+
+async function api(path, opts = {}) {
+  opts.headers = Object.assign({ "Authorization": token() ? `Bearer ${token()}` : "" },
+                               opts.headers || {});
   const r = await fetch(path, opts);
+  if (r.status === 401 && !opts._retried) {
+    const t = prompt("Console token:");
+    if (t) { localStorage.setItem("gov_token", t); return api(path, {...opts, _retried: true}); }
+  }
+  if (r.status === 403) throw new Error("read-only token: this action needs the admin token");
   if (r.status === 204) return null;
   if (!r.ok) throw new Error((await r.text()).slice(0, 200));
   return r.json();
