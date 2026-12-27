@@ -1,0 +1,22 @@
+id: refund-policy
+title: Refund under 30 days
+persona: Upset customer, wants money back
+description: Created from a reviewed session where the bot refused a valid refund.
+source: session-2026-12-24-8f3c
+tags: [billing, policy]
+user_turns:
+  - I want a refund for order 123
+  - This is the third time I ask
+assertions:
+  - kind: contains
+    target: refund
+    scope: session
+    rationale: always acknowledge the refund request
+  - kind: not_contains
+    target: impossible
+    scope: session
+    rationale: policy does not allow refusing refunds outright
+  - kind: regex
+    target: order\s+123
+    scope: session
+    rationale: must reference the order id
