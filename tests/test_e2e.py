@@ -15,13 +15,14 @@ import uvicorn
 
 pipecat = pytest.importorskip("pipecat")
 
+from pipecat.pipeline.pipeline import Pipeline  # noqa: E402
+from pipecat.pipeline.task import PipelineTask  # noqa: E402
+
 from pipecat_governance.eval import run_one  # noqa: E402
 from pipecat_governance.observer import GovernanceObserver  # noqa: E402
 from pipecat_governance.pipecat_adapter import PipecatAdapter, ScriptedBot, TextTurnCollector  # noqa: E402
 from pipecat_governance.scenario import Scenario  # noqa: E402
 from pipecat_governance.server import create_app  # noqa: E402
-from pipecat.pipeline.pipeline import Pipeline  # noqa: E402
-from pipecat.pipeline.task import PipelineTask  # noqa: E402
 
 REPLIES = ["Your refund is processed. Anything else?",
            "I can help with the order status."]
