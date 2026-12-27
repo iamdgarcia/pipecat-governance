@@ -1,7 +1,11 @@
-# -*- coding: utf-8 -*-
-from pipecat_governance.trace import (TraceEvent, append_event, load_trace,
-                                      transcript_of, EVENT_USER_TURN,
-                                      EVENT_BOT_TURN)
+from pipecat_governance.trace import (
+    EVENT_BOT_TURN,
+    EVENT_USER_TURN,
+    TraceEvent,
+    append_event,
+    load_trace,
+    transcript_of,
+)
 
 
 def test_event_roundtrip():

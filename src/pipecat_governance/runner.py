@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Runner: execute scenarios against a real pipeline through an adapter.
 
 The runner owns the loop (scripted user turns in, bot replies out, trace
@@ -13,9 +12,16 @@ from pathlib import Path
 from typing import Protocol
 
 from .scenario import Scenario
-from .trace import (TraceEvent, append_event, load_trace, transcript_of,
-                    EVENT_SESSION_START, EVENT_USER_TURN, EVENT_BOT_TURN,
-                    EVENT_SESSION_END)
+from .trace import (
+    EVENT_BOT_TURN,
+    EVENT_SESSION_END,
+    EVENT_SESSION_START,
+    EVENT_USER_TURN,
+    TraceEvent,
+    append_event,
+    load_trace,
+    transcript_of,
+)
 
 
 class PipelineAdapter(Protocol):

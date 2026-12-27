@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Session trace: the JSONL contract between the runner and the console.
 
 One session = one JSONL file. Each line is a self-contained event so the
@@ -9,7 +8,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 EVENT_SESSION_START = "session_start"
@@ -32,7 +31,7 @@ class TraceEvent:
         return json.dumps(asdict(self), ensure_ascii=False)
 
     @classmethod
-    def from_json(cls, line: str) -> "TraceEvent":
+    def from_json(cls, line: str) -> TraceEvent:
         return cls(**json.loads(line))
 
 
@@ -52,9 +51,7 @@ def transcript_of(events: list[TraceEvent]) -> list[str]:
     """Interleaved [user, bot, user, bot...] text list, user first."""
     turns: list[tuple[int, str]] = []
     for ev in events:
-        if ev.type == EVENT_USER_TURN:
-            turns.append((ev.idx or 0, ev.text))
-        elif ev.type == EVENT_BOT_TURN:
+        if ev.type == EVENT_USER_TURN or ev.type == EVENT_BOT_TURN:
             turns.append((ev.idx or 0, ev.text))
     turns.sort(key=lambda t: (t[0], t[1] != "" if False else 0))
     out: list[str] = []

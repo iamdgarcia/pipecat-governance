@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
 from pipecat_governance.scenario import Scenario
-from pipecat_governance.scoring import (Scorecard, diff_scorecards,
-                                        score_scenario)
+from pipecat_governance.scoring import Scorecard, diff_scorecards, score_scenario
 
 
 def _scenario(**over):

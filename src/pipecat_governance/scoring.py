@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Scoring: turn business assertions into pass/fail results and regression diffs.
 
 A scorecard is the release gate artifact: did this version of the bot still
@@ -8,7 +7,7 @@ review: what regressed, what got fixed.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .scenario import Scenario
@@ -36,7 +35,7 @@ class Scorecard:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)
 
     @classmethod
-    def from_json(cls, text: str) -> "Scorecard":
+    def from_json(cls, text: str) -> Scorecard:
         d = json.loads(text)
         d["results"] = [AssertionResult(**r) for r in d["results"]]
         return cls(**d)

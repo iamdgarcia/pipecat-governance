@@ -1,7 +1,6 @@
-# -*- coding: utf-8 -*-
 from pipecat_governance.runner import GovernanceRunner
 from pipecat_governance.scenario import Scenario
-from pipecat_governance.trace import load_trace, EVENT_SESSION_END
+from pipecat_governance.trace import EVENT_SESSION_END, load_trace
 
 
 class FakeAdapter:

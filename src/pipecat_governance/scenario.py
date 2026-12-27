@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Evaluation scenario: the versionable business artifact.
 
 A scenario captures one business situation worth testing forever:
@@ -68,7 +67,7 @@ class Scenario:
     source: str = ""  # provenance: session id / reviewer that created it
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "Scenario":
+    def from_dict(cls, d: dict[str, Any]) -> Scenario:
         missing = [k for k in REQUIRED if k not in d]
         if missing:
             raise ValueError(f"scenario missing required fields: {missing}")
@@ -85,7 +84,7 @@ class Scenario:
         )
 
     @classmethod
-    def from_yaml(cls, path: str | Path) -> "Scenario":
+    def from_yaml(cls, path: str | Path) -> Scenario:
         d = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
         return cls.from_dict(d)
 
