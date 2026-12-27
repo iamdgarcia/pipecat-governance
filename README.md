@@ -48,6 +48,23 @@ python -m pipecat_governance.eval --server http://localhost:8000 \
 The loop in one line: **conversation → feedback → scenario → run → scorecard
 → release gate.**
 
+## Auth (white-label deployments)
+
+Ship tokens in the same `governance.yaml` and the console enforces them:
+
+```yaml
+name: Acme Governance
+auth:
+  token: admin-secret          # read + write (your client's ops team)
+  readonly_token: viewer-read  # read-only (business reviewers)
+```
+
+- No tokens → auth disabled (local development default).
+- The web UI asks for the token on first use and remembers it.
+- The observer and the eval CLI take the token too:
+  `GovernanceObserver(..., token=...)`, `... eval --token ...`.
+- `/api/config` stays open so the UI can render your brand before auth.
+
 ## The loop
 
 ```

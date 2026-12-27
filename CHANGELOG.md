@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Token auth for white-label deployments: `auth.token` (admin) and
+  `auth.readonly_token` (viewer) in `governance.yaml`; bearer checks on every
+  API route and `/ingest`; UI prompts and remembers the token; observer and
+  eval CLI accept the token. Auth disabled when no tokens configured.
+
 ## 0.3.0 (2026-12-27)
 
 The loop runs end-to-end against real pipelines.
