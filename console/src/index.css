@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+  ---break---
+*/
+@custom-variant dark (&:is(.dark *));
+
+/*
+  White-label tokens. governance.yaml `colors` maps CSS custom property
+  names to values via /api/config (same contract as the legacy vanilla UI
+  in src/pipecat_governance/ui), so one governance.yaml re-skins both.
+  The shadcn/base-nova tokens are ALIASES onto these, so the registry
+  components (ui/*, pipecat/*) follow the same brand at runtime.
+*/
+:root {
+  --brand: #1f6feb;
+  --brand-ink: #ffffff;
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --ink: #1f2328;
+  --muted-ink: #656d76;
+  --line: #d0d7de;
+  --ok: #1a7f37;
+  --bad: #cf222e;
+  --warn: #9a6700;
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--bg);
+  --secondary-foreground: var(--ink);
+  --accent: var(--bg);
+  --accent-foreground: var(--ink);
+  --muted: var(--bg);
+  --muted-foreground: var(--muted-ink);
+  --destructive: var(--bad);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --radius: 0.625rem;
+
+  --agent-background: oklch(0.962 0.018 272.314);
+  --agent-foreground: oklch(0.585 0.233 277.117);
+  --client-background: oklch(0.97 0.014 254.604);
+  --client-foreground: oklch(0.623 0.214 259.815);
+  --speaker-2-foreground: oklch(from var(--agent-foreground) min(l, 0.48) min(c, 0.25) calc(h + 90));
+  --speaker-3-foreground: oklch(from var(--agent-foreground) min(l, 0.48) min(c, 0.25) calc(h + 180));
+  --speaker-4-foreground: oklch(from var(--agent-foreground) min(l, 0.48) min(c, 0.25) calc(h + 270));
+  --active-background: oklch(0.696 0.17 162.48);
+  --active-foreground: oklch(0.979 0.021 166.113);
+}
+
+/* inline: utilities reference the var directly, so runtime
+   documentElement.style.setProperty overrides propagate. */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted-ink);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-agent: var(--agent-background);
+  --color-agent-foreground: var(--agent-foreground);
+  --color-client: var(--client-background);
+  --color-client-foreground: var(--client-foreground);
+  --color-speaker-2-foreground: var(--speaker-2-foreground);
+  --color-speaker-3-foreground: var(--speaker-3-foreground);
+  --color-speaker-4-foreground: var(--speaker-4-foreground);
+  --color-active: var(--active-background);
+  --color-active-foreground: var(--active-foreground);
+  --color-active-background: var(--active-background);
+  --color-client-background: var(--client-background);
+  --color-agent-background: var(--agent-background);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      sans-serif;
+  }
+}
+
+/*
+  ---break---
+*/
+.dark {
+  --agent-background: oklch(0.19 0.045 277.117);
+  --agent-foreground: oklch(0.585 0.233 277.117);
+  --client-background: oklch(0.19 0.045 259.815);
+  --client-foreground: oklch(0.623 0.214 259.815);
+  --speaker-2-foreground: oklch(from var(--agent-foreground) max(l, 0.7) min(c, 0.25) calc(h + 90));
+  --speaker-3-foreground: oklch(from var(--agent-foreground) max(l, 0.7) min(c, 0.25) calc(h + 180));
+  --speaker-4-foreground: oklch(from var(--agent-foreground) max(l, 0.7) min(c, 0.25) calc(h + 270));
+  --active-background: oklch(0.702 0.158 160.44);
+  --active-foreground: oklch(0.979 0.021 166.11);
+}
