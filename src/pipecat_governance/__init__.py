@@ -10,7 +10,7 @@ from .scenario import Assertion, Scenario
 from .scoring import AssertionResult, Scorecard, diff_scorecards, score_scenario
 from .trace import TraceEvent, append_event, load_trace, transcript_of
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
                       "Assertion",

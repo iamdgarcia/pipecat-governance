@@ -25,8 +25,8 @@ class AssertionResult:
 @dataclass
 class Scorecard:
     scenario_id: str
-    scenario_title: str
     passed: bool
+    scenario_title: str = ""
     results: list[AssertionResult] = field(default_factory=list)
     turns: int = 0
     label: str = ""  # e.g. bot version / prompt tag under test

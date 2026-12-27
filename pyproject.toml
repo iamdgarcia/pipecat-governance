@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pipecat-governance"
-version = "0.1.0"
+version = "0.2.0"
 description = "Governance loop for Pipecat voice agents: review conversations, turn business feedback into evaluation scenarios, ship with regression scorecards."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Daniel Garcia Peña" }]
 requires-python = ">=3.10"
-dependencies = ["pyyaml>=6.0"]
+dependencies = ["pyyaml>=6.0", "httpx>=0.27"]
 keywords = ["pipecat", "voice-agents", "evaluation", "governance", "conversational-ai"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -30,6 +30,8 @@ Changelog = "https://github.com/iamdgarcia/pipecat-governance/blob/main/CHANGELO
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.4"]
+server = ["fastapi>=0.111", "uvicorn>=0.30"]
+pipecat = ["pipecat>=1.13"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -39,3 +41,6 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
