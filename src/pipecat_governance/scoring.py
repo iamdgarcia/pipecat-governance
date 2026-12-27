@@ -48,10 +48,7 @@ class Scorecard:
 def score_scenario(scenario: Scenario, transcript: list[str], label: str = "") -> Scorecard:
     results = []
     for a in scenario.assertions:
-        try:
-            passed = a.check(transcript)
-        except ValueError:
-            raise
+        passed = a.check(transcript)
         results.append(AssertionResult(kind=a.kind, target=a.target, scope=a.scope,
                                        passed=passed, rationale=a.rationale))
     return Scorecard(
