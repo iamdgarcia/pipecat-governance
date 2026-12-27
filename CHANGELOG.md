@@ -4,12 +4,12 @@
 
 The governance loop as a self-hosted product.
 
-- Governance Console server: FastAPI + SQLite (),
+- Governance Console server: FastAPI + SQLite (`python -m pipecat_governance.server`),
   ingest API, sessions, feedback, scenarios, run queue, scorecards with
   regression diffs, functional web UI (vanilla JS, white-label via governance.yaml).
 - GovernanceObserver: one-line pipeline integration (utterance-level capture,
   non-blocking, call-safe). Requires the pipecat extra.
-- Eval runner CLI (): claims queued runs,
+- Eval runner CLI (`python -m pipecat_governance.eval`): claims queued runs,
   executes scenarios through the project adapter, posts scorecards.
 - Extras: server (fastapi+uvicorn), pipecat; httpx now a core dep.
 - 21 tests (storage, server API, observer against real pipecat frames, eval E2E).
