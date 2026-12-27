@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pipecat-governance"
-version = "0.2.0"
+version = "0.3.0"
 description = "Governance loop for Pipecat voice agents: review conversations, turn business feedback into evaluation scenarios, ship with regression scorecards."
 readme = "README.md"
 license = { file = "LICENSE" }

@@ -50,13 +50,17 @@ class GovernanceObserver(BaseObserver):
 
     # ---- frame handling ----------------------------------------------------
 
+    def begin_session(self, meta: dict | None = None):
+        """Explicit session start (used by PipecatAdapter; StartFrame also triggers it)."""
+        if not self._started:
+            self._started = True
+            self._emit("session_start", meta={"bot_id": self._bot_id,
+                                              "label": self._label, **(meta or {})})
+
     async def on_push_frame(self, data: FramePushed):
         f = data.frame
         if isinstance(f, StartFrame):
-            if not self._started:
-                self._started = True
-                self._emit("session_start", meta={"bot_id": self._bot_id,
-                                                  "label": self._label})
+            self.begin_session()
         elif isinstance(f, UserStartedSpeakingFrame):
             self._flush_bot()
         elif isinstance(f, TranscriptionFrame):
@@ -109,7 +113,10 @@ class GovernanceObserver(BaseObserver):
         body = "\n".join(batch).encode("utf-8")
         try:
             import httpx
-            async with httpx.AsyncClient(timeout=5) as client:
+            # plain http carries no TLS: skip the ssl context entirely so a
+            # broken SSL_CERT_FILE env can never break the voice call
+            async with httpx.AsyncClient(timeout=5,
+                                         verify=not self._url.startswith("http://")) as client:
                 r = await client.post(self._url, content=body,
                                       headers={"Content-Type": "application/x-ndjson"})
                 r.raise_for_status()

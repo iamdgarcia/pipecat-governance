@@ -57,11 +57,12 @@ class Store:
         now = time.time()
         with self._lock, self._conn() as c:
             if etype == "session_start":
+                meta = event.get("meta", {})
                 c.execute(
                     "INSERT OR IGNORE INTO sessions(id,bot_id,persona,label,started_at,status)"
                     " VALUES(?,?,?,?,?,'open')",
-                    (sid, event.get("bot_id", ""), event.get("meta", {}).get("persona", ""),
-                     event.get("meta", {}).get("label", ""), event.get("ts", now)))
+                    (sid, meta.get("bot_id", ""), meta.get("persona", ""),
+                     meta.get("label", ""), event.get("ts", now)))
             if etype == "session_end":
                 c.execute("UPDATE sessions SET ended_at=?, status='closed' WHERE id=?",
                           (event.get("ts", now), sid))

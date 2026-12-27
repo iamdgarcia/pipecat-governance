@@ -21,6 +21,12 @@ from .scenario import Scenario
 from .scoring import score_scenario
 
 
+def _client(server: str, **kw) -> httpx.Client:
+    # plain http carries no TLS: skip the ssl context so a broken
+    # SSL_CERT_FILE env can never break the eval loop
+    return httpx.Client(timeout=30, verify=not server.startswith("http://"), **kw)
+
+
 def load_adapter(spec: str):
     mod, _, cls = spec.partition(":")
     m = importlib.import_module(mod)
@@ -28,7 +34,7 @@ def load_adapter(spec: str):
 
 
 def run_one(server: str, adapter, label: str) -> bool:
-    with httpx.Client(timeout=30) as c:
+    with _client(server) as c:
         r = c.get(f"{server}/api/runs/next")
         if r.status_code == 204:
             return False
@@ -36,7 +42,7 @@ def run_one(server: str, adapter, label: str) -> bool:
     run, scenarios = payload["run"], payload["scenarios"]
     print(f"[eval] claimed {run['id']}: {len(scenarios)} scenario(s)")
     runner = GovernanceRunner(adapter, traces_dir="traces")
-    with httpx.Client(timeout=30) as c:
+    with _client(server) as c:
         for s in scenarios:
             scen = Scenario.from_dict(yaml.safe_load(s["yaml"]))
             res = runner.run_scenario(scen, label=label or run["label"])

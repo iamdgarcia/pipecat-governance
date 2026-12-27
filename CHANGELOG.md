@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 (2026-12-27)
+
+The loop runs end-to-end against real pipelines.
+
+- `PipecatAdapter`: drives a live `PipelineTask` (queues user turns like a
+  transport does, syncs on turn completion, sync facade over a private loop);
+  discovers the running `TextTurnCollector` and `GovernanceObserver` inside
+  the task (pipecat clones processors; observers are shared).
+- `ScriptedBot` + `TextTurnCollector`: eval-rig primitives (the scripted bot
+  stands where LLM+TTS would inside a governance pipeline).
+- Observer: `begin_session()` public; plain-http shipping skips the SSL
+  context so a broken SSL_CERT_FILE env can never break the voice call.
+- E2E test: real pipeline + real HTTP console -> review -> scenario -> run ->
+  gate (`tests/test_e2e.py`); runnable example in `examples/`.
+
 ## 0.2.0 (2026-12-27)
 
 The governance loop as a self-hosted product.

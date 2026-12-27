@@ -45,7 +45,7 @@ class _Shim:
 def test_eval_run_one_reports_gate(tmp_path, monkeypatch):
     c = TestClient(create_app(str(tmp_path / "gov.db")))
     shim = _Shim(c)
-    monkeypatch.setattr(httpx, "Client", lambda timeout=30: shim)
+    monkeypatch.setattr(httpx, "Client", lambda timeout=30, verify=True, **kw: shim)
     scen = {"id": "refund", "title": "Refund", "persona": "customer",
             "user_turns": ["refund please"],
             "assertions": [{"kind": "contains", "target": "refund"}]}
